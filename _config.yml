@@ -1,0 +1,58 @@
+title: 股票筆記
+description: 公開的個人股票筆記，不構成投資建議。
+url: https://solymx.github.io
+baseurl: /stock-notes
+lang: zh-Hant-TW
+author: 股票筆記
+timezone: Asia/Taipei
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+permalink: /notes/:year/:month/:day/:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-archives
+
+feed:
+  title: 股票筆記
+  description: 公開的個人股票筆記，不構成投資建議。
+  language: zh-Hant-TW
+  path: /feed.xml
+
+slugify_mode: raw
+
+jekyll-archives:
+  enabled:
+    - tags
+  layouts:
+    tag: archive
+  permalinks:
+    tag: /tags/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE
+  - vendor
+  - .github
+  - .gitignore
+  - .bundle
+

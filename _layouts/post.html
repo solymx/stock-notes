@@ -1,0 +1,45 @@
+---
+layout: default
+---
+<article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+  <header class="post-header">
+    <h1 class="post-title" itemprop="headline">{{ page.title }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
+        {{ page.date | date: "%Y 年 %-m 月 %-d 日" }}
+      </time>
+      {%- if page.last_modified_at -%}
+        <span class="meta-sep">·</span>
+        <span>更新日期：</span>
+        <time datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified">
+          {{ page.last_modified_at | date: "%Y 年 %-m 月 %-d 日" }}
+        </time>
+      {%- endif -%}
+    </p>
+    <p class="post-taxonomies">
+      {%- for category in page.categories -%}
+        {%- assign cat_info = site.data.categories | where: "name", category | first -%}
+        {%- if cat_info -%}
+          <a class="chip chip-category" href="{{ cat_info.slug | prepend: '/categories/' | append: '/' | relative_url }}">{{ category }}</a>
+        {%- else -%}
+          <span class="chip chip-category">{{ category }}</span>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- for tag in page.tags -%}
+        <a class="chip chip-tag" href="{{ tag | slugify: 'raw' | prepend: '/tags/' | append: '/' | relative_url }}">{{ tag }}</a>
+      {%- endfor -%}
+    </p>
+  </header>
+
+  {%- if page.summary -%}
+  <p class="post-summary" itemprop="description">{{ page.summary }}</p>
+  {%- endif -%}
+
+  <div class="post-body" itemprop="articleBody">
+    {{ content }}
+  </div>
+
+  <footer class="post-disclaimer">
+    本文為個人筆記，不構成投資建議
+  </footer>
+</article>

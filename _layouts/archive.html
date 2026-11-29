@@ -1,0 +1,23 @@
+---
+layout: default
+---
+{%- if page.type == 'tag' -%}
+  <h1 class="page-title">標籤：{{ page.title }}</h1>
+  <p class="page-lead">以下是標有「{{ page.title }}」的筆記，依日期由新到舊排列。</p>
+{%- elsif page.type == 'category' -%}
+  <h1 class="page-title">分類：{{ page.title }}</h1>
+  <p class="page-lead">以下是「{{ page.title }}」分類中的筆記，依日期由新到舊排列。</p>
+{%- else -%}
+  <h1 class="page-title">{{ page.title }}</h1>
+{%- endif -%}
+
+{%- if page.posts.size == 0 -%}
+  <p>目前還沒有筆記。</p>
+{%- else -%}
+  <ol class="post-list">
+    {%- assign sorted = page.posts | sort: 'date' | reverse -%}
+    {%- for post in sorted -%}
+      {% include post-card.html post=post %}
+    {%- endfor -%}
+  </ol>
+{%- endif -%}

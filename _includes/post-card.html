@@ -1,0 +1,30 @@
+<li class="post-card">
+  <h2 class="post-card-title">
+    <a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a>
+  </h2>
+  <p class="post-meta">
+    <time datetime="{{ include.post.date | date_to_xmlschema }}">
+      {{ include.post.date | date: "%Y 年 %-m 月 %-d 日" }}
+    </time>
+    {%- if include.post.last_modified_at -%}
+      <span class="meta-sep">·</span>
+      <span>更新日期：{{ include.post.last_modified_at | date: "%Y 年 %-m 月 %-d 日" }}</span>
+    {%- endif -%}
+  </p>
+  <p class="post-taxonomies">
+    {%- for category in include.post.categories -%}
+      {%- assign cat_info = site.data.categories | where: "name", category | first -%}
+      {%- if cat_info -%}
+        <a class="chip chip-category" href="{{ cat_info.slug | prepend: '/categories/' | append: '/' | relative_url }}">{{ category }}</a>
+      {%- else -%}
+        <span class="chip chip-category">{{ category }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- for tag in include.post.tags -%}
+      <a class="chip chip-tag" href="{{ tag | slugify: 'raw' | prepend: '/tags/' | append: '/' | relative_url }}">{{ tag }}</a>
+    {%- endfor -%}
+  </p>
+  {%- if include.post.summary -%}
+  <p class="post-card-summary">{{ include.post.summary }}</p>
+  {%- endif -%}
+</li>

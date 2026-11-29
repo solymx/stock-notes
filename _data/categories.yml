@@ -1,0 +1,9 @@
+- name: 個股筆記
+  slug: stocks
+  description: 單一標的的觀察與紀錄。個股筆記請同時加上股票代號與公司簡稱兩個標籤，方便之後依標的查閱。
+- name: 盤面筆記
+  slug: market
+  description: 大盤、類股或整體市場的紀錄。
+- name: 雜想／臨時想法
+  slug: thoughts
+  description: 還不成篇、或暫時放這裡的想法。

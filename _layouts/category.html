@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<h1 class="page-title">分類：{{ page.category_name }}</h1>
+{%- if page.lead -%}
+<p class="page-lead">{{ page.lead }}</p>
+{%- endif -%}
+
+{%- assign filtered = site.posts | where_exp: "post", "post.categories contains page.category_name" -%}
+{%- if filtered.size == 0 -%}
+  <p>目前還沒有這個分類的筆記。</p>
+{%- else -%}
+  <ol class="post-list">
+    {%- for post in filtered -%}
+      {% include post-card.html post=post %}
+    {%- endfor -%}
+  </ol>
+{%- endif -%}
